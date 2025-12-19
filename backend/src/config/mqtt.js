@@ -2,7 +2,7 @@ import mqtt from 'mqtt';
 
 let client = null;
 
-export const connectMQTT = () => {
+export const connectMQTT = () => { 
   const options = {
     clean: true,
     connectTimeout: 4000,
@@ -12,6 +12,11 @@ export const connectMQTT = () => {
   if (process.env.MQTT_USERNAME) {
     options.username = process.env.MQTT_USERNAME;
     options.password = process.env.MQTT_PASSWORD;
+  }
+
+  if (process.env.MQTT_BROKER && process.env.MQTT_BROKER.startsWith('mqtts://')) {
+    options.protocol = 'mqtts';
+    options.port = 8883;
   }
 
   client = mqtt.connect(process.env.MQTT_BROKER, options);
